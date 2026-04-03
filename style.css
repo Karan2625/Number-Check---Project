@@ -1,0 +1,236 @@
+
+/* --- Retro Terminal Design System (Zero Similarity Version) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* DEFAULT DARK MODE (CONSOLE) */
+    --bg-color: #0d0d0d;
+    --text-primary: #33ff33; /* Phosphor Green */
+    --text-dim: #1e8e1e;
+    --border-color: #33ff33;
+    --btn-bg: #1a1a1a;
+    --accent: #ffcc00; /* Amber for highlight */
+    --error-color: #ff3333;
+}
+
+/* LIGHT MODE OVERRIDES (OLD PAPER) */
+body.light-mode {
+    --bg-color: #f5f1e9; /* Old paper */
+    --text-primary: #1a1a1a;
+    --text-dim: #555555;
+    --border-color: #1a1a1a;
+    --btn-bg: #e0ddd5;
+    --accent: #d4a017;
+    --error-color: #b22222;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow: hidden;
+}
+
+.terminal-container {
+    width: 90%;
+    max-width: 700px;
+    border: 2px solid var(--border-color);
+    padding: 2px;
+    background-color: var(--bg-color);
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+/* Header / Status Bar */
+.terminal-header {
+    background-color: var(--text-primary);
+    color: var(--bg-color);
+    padding: 8px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.system-btn {
+    background: transparent;
+    border: 1px solid var(--bg-color);
+    color: var(--bg-color);
+    font-family: inherit;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.system-btn:hover {
+    background: var(--bg-color);
+    color: var(--text-primary);
+}
+
+/* Pulse Icon Effect */
+.pulse-icon {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--bg-color);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.2; }
+    100% { opacity: 1; }
+}
+
+/* Terminal Interior */
+.terminal-window {
+    padding: 40px;
+    min-height: 400px;
+    background-color: var(--bg-color);
+    border-top: 1px solid var(--border-color);
+}
+
+.welcome-msg {
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+/* Input & CLI */
+.command-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.command-line label {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+input[type="number"] {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--text-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1.2rem;
+    width: 150px;
+    outline: none;
+    padding: 5px;
+}
+
+/* Action Buttons */
+.action-row {
+    margin-bottom: 40px;
+    display: flex;
+    gap: 20px;
+}
+
+.cmd-btn {
+    background-color: var(--btn-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cmd-btn:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-color);
+}
+
+.error-log {
+    color: var(--error-color);
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+    min-height: 1.2rem;
+}
+
+/* Output Sequence */
+.output-log {
+    display: none; /* Shown via JS */
+    flex-direction: column;
+    gap: 12px;
+}
+
+.log-entry {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed var(--text-dim);
+}
+
+.log-label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.log-value {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.log-value:not(.UNKNOWN) {
+    color: var(--accent);
+}
+
+/* Retro CRT Effect: Scanlines */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        transparent 50%,
+        rgba(0, 0, 0, 0.05) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+body.light-mode .scanlines {
+    background: linear-gradient(
+        transparent 50%,
+        rgba(255, 255, 255, 0.1) 50%
+    );
+    opacity: 0.2;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .terminal-window {
+        padding: 20px;
+    }
+    .command-line label {
+        font-size: 0.9rem;
+    }
+    input[type="number"] {
+        width: 100%;
+    }
+    .action-row {
+        flex-direction: column;
+    }
+}

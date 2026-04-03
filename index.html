@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL v1.0 | Number Checker</title>
+    <!-- Monospace font for the retro feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode"> <!-- Default to Dark Mode (Console) -->
+    <div class="terminal-container">
+        <!-- Top Navigation / Header -->
+        <header class="terminal-header">
+            <div class="system-info">
+                <span class="pulse-icon"></span>
+                <span>SYSTEM_CHECK_V1.0</span>
+            </div>
+            <button id="theme-toggle" class="system-btn" title="Toggle Light/Dark Mode">THEME_TOGGLE</button>
+        </header>
+
+        <!-- Main Terminal Window -->
+        <main class="terminal-window">
+            <div class="terminal-content">
+                <div class="welcome-msg">
+                    <p>*** NUMBER_PROPERTIES_ANALYZER ***</p>
+                    <p>READY FOR INPUT...</p>
+                    <br>
+                </div>
+
+                <!-- Input Area -->
+                <div class="command-line">
+                    <label for="number-input">PROMPT: ENTER_NUMBER></label>
+                    <input type="number" id="number-input" placeholder="000" min="0" autofocus autocomplete="off">
+                </div>
+
+                <div class="action-row">
+                    <button id="check-btn" class="cmd-btn">[ ANALYZE ]</button>
+                    <button id="reset-btn" class="cmd-btn">[ CLEAR ]</button>
+                </div>
+
+                <p id="error-message" class="error-log"></p>
+
+                <!-- Results Area (System Logs) -->
+                <div id="results-section" class="output-log">
+                    <div class="log-entry">
+                        <span class="log-label">EVEN_ODD_STATUS:</span>
+                        <span id="even-odd-result" class="log-value">UNKNOWN</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-label">ARMSTRONG_CHECK:</span>
+                        <span id="armstrong-result" class="log-value">UNKNOWN</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-label">PALINDROME_VERIFICATION:</span>
+                        <span id="palindrome-result" class="log-value">UNKNOWN</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- CRT Overlay Scanlines -->
+        <div class="scanlines"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
